@@ -1,3 +1,7 @@
+## v1.4
+
+- use perl version and archname instead of `perl -V` output for cache key
+
 ## v1.3
 
 - run cpanm command with --quiet option by default

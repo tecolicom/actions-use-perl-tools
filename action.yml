@@ -32,7 +32,7 @@ runs:
         tools="${{ inputs.tools }}"
         [ "${{ inputs.sudo }}" == 'true' ] && sudo=sudo
         given_key="${{ inputs.key }}"
-        version_key="$( perl -V | (md5sum||md5) | awk '{print $1}' )"
+        version_key="$( perl -MConfig -e 'print "@Config{qw(version archname)}"' | (md5sum||md5) | awk '{print $1}' )"
         key="${given_key:+$given_key-}${version_key}"
         local_base="$HOME/perl5"
         mkdir -p $local_base/{bin,lib/perl5}
